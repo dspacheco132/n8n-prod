@@ -1,0 +1,39 @@
+version: '3'
+
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.0.0
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      - N8N_HOST=${N8N_HOST}
+      - N8N_EDITOR_BASE_URL=${N8N_EDITOR_BASE_URL}
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - N8N_PROTOCOL=${N8N_PROTOCOL}
+      - N8N_PORT=${N8N_PORT}
+      - N8N_OMIT_PORT=${N8N_OMIT_PORT}
+      - N8N_FORCE_OMIT_PORT_IN_REDIRECT_URL=${N8N_FORCE_OMIT_PORT_IN_REDIRECT_URL}
+      - N8N_OAUTH2_CALLBACK_URL_BASE=${N8N_OAUTH2_CALLBACK_URL_BASE}
+      - N8N_BASIC_AUTH_ACTIVE=${N8N_BASIC_AUTH_ACTIVE}
+      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD}
+      - N8N_WEBHOOK_URL=${N8N_WEBHOOK_URL}
+      - VUE_APP_URL_BASE_API=${VUE_APP_URL_BASE_API}
+      - N8N_CUSTOM_LOGO_URL=${N8N_CUSTOM_LOGO_URL}
+      - N8N_CUSTOM_FAVICON_URL=${N8N_CUSTOM_FAVICON_URL}
+      - EXECUTIONS_PROCESS=${EXECUTIONS_PROCESS}
+      - PYTHON_RUNNER_MODE=${PYTHON_RUNNER_MODE}
+      - PYTHON_BIN_PATH=${PYTHON_BIN_PATH}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - n8n_network
+
+volumes:
+  n8n_data:
+
+networks:
+  n8n_network:
